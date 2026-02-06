@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pour Zoé 💗</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(#fdeff2, #fbcfe8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    h1 {
+      color: #be185d;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+    #yes {
+      background: #ec4899;
+      color: white;
+    }
+    #no {
+      background: #e5e7eb;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #9d174d;
+      display: none;
+      white-space: pre-line;
+    }
+    #tease {
+      margin-top: 10px;
+      color: #6b7280;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <img src="photo.jpg" alt="Nous deux">
+  <h1>Zoé,<br>veux-tu être ma Valentine ? 💗</h1>
+
+  <button id="yes">Oui ❤️</button>
+  <button id="no">Non</button>
+
+  <div id="tease">Je savais que tu dirais oui 🥰👀</div>
+
+  <div id="message">
+Joyeuse Saint-Valentin ma princesse  
+Je t’aime 💗
+  </div>
+
+  <!-- Musique Cabrel (YouTube, cachée) -->
+  <iframe id="music" width="0" height="0"
+    src="https://www.youtube.com/embed/9JxZk8jE8hE?enablejsapi=1"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+</div>
+
+<script>
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const message = document.getElementById("message");
+  const tease = document.getElementById("tease");
+  const music = document.getElementById("music");
+
+  no.addEventListener("click", () => {
+    no.innerText = "Oui ❤️";
+    tease.style.display = "block";
+    no.onclick = () => yes.click();
+  });
+
+  yes.addEventListener("click", () => {
+    message.style.display = "block";
+    music.src += "&autoplay=1";
+    yes.style.display = "none";
+    no.style.display = "none";
+    tease.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
